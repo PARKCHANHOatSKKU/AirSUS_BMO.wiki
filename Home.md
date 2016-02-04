@@ -17,7 +17,9 @@ Welcome to the AirSUS_BMO wiki!
    -d     압축 해제   $ xz -d Python-3.5.1.tar.xz  
    -d                      $ tar -xvf Python-3.5.1.tar  
    -e     해당 디렉토리로 이동하여 configure 실행  
-                           $ ./configure  
+```
+$ ./configure
+```  
    -f      파이썬 소스를 컴파일 $ make  
    -g     인스톨   $ sudo make install  
 
