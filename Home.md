@@ -23,7 +23,13 @@ $ tar -xvf Python-3.5.1.tar
 ```
 $ ./configure
 ```  
-   -f      파이썬 소스를 컴파일 ```$ make```  
-   -g     인스톨   ```$ sudo make install```  
+   -f      파이썬 소스를 컴파일 
+```
+$ make
+```  
+   -g     인스톨  
+ ```
+$ sudo make install
+```  
 
 See [[the installation page|Installation]].
