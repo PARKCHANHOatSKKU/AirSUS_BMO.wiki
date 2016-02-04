@@ -1,10 +1,11 @@
 Welcome to the AirSUS_BMO wiki!
 
 ## Members
-박찬호
-유동연
-이수지
-김영갑
+
+* 박찬호
+* 유동연
+* 이수지
+* 김영갑
 
 ## Installation
 
