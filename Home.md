@@ -15,8 +15,10 @@ Welcome to the AirSUS_BMO wiki!
    -b     Python 최신 버전 다운로드  
    -c     Download 디렉토리로 이동  
    -d     압축 해제   
-'''$ xz -d Python-3.5.1.tar.xz 
-$ tar -xvf Python-3.5.1.tar'''  
+```
+$ xz -d Python-3.5.1.tar.xz 
+$ tar -xvf Python-3.5.1.tar
+```  
    -e     해당 디렉토리로 이동하여 configure 실행  
 ```
 $ ./configure
