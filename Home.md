@@ -66,7 +66,7 @@ LCD를 사용하는 방법이 매우 까다로운데 그 과정은 다음과 같
 (참고 자료
 http://forum.odroid.com/viewtopic.php?f=97&t=16310)
 
-1. 리눅스의 버전을 확인한다.
+* 리눅스의 버전을 확인한다.
 ```
 $ uname -a
 ```
@@ -74,7 +74,7 @@ $ uname -a
 커널버전이 4.2보다 높으면 Quick installation을 그렇지 않으면 Manual installation을 수행한다.
 우리는 Hardkernel에서 배포한 리눅스 버전을 사용함으로 Manual installation을 수행한다.
 
-2. Enabing/Configure the LCD
+* Enabing/Configure the LCD
 터미널에서 다음과 같이 수행한다.
 ```
 $ sudo -s
@@ -85,7 +85,7 @@ $ echo "fbtft_device" >> /etc/modules
 ```
 >기존파일이 있어도 재생성을 하는 것, >>는 기존파일에 추가하는 것을 의미한다.
 
-3. Xorg 설정
+* Xorg 설정
 Xorg 설정을 한다. 기본적으로는 'Xorg on LCD with HDMI Cable Disconnected'
 을 사용하나 다른 설정도 가능하다 아래 주소에서 확인 가능하다.
 http://odroid.com/dokuwiki/doku.php?id=en:xu4_cloudshell_lcd_xorg
@@ -122,7 +122,7 @@ Section "DRI"
 EndSection
 ```
 
-4. 리부팅  
+* 리부팅  
 30 flat cable과 USB 3.0 Cable을 연결시키고 HDMI를 제거한 후 
 재부팅을 하면 화면을 볼 수 있다.
 (다만 매우 작아서 GUI환경에서의 사용은 부적절할 수 있다.)
