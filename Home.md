@@ -122,7 +122,7 @@ Section "DRI"
 EndSection
 ```
 
-4. 리부팅
+4. 리부팅  
 30 flat cable과 USB 3.0 Cable을 연결시키고 HDMI를 제거한 후 
 재부팅을 하면 화면을 볼 수 있다.
 (다만 매우 작아서 GUI환경에서의 사용은 부적절할 수 있다.)
