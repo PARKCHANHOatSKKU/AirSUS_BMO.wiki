@@ -59,6 +59,73 @@ Command (m for help): w
 ```
 $ sudo resize2fs /dev/mmcblk0p2
 ```
+## cloudshell
+
+cloudshell은 xu4에 LCD와 케이스를 제공해 주는 OPTIONAL ACCESSORIES중 하나이다.
+LCD를 사용하는 방법이 매우 까다로운데 그 과정은 다음과 같다.
+(참고 자료
+http://forum.odroid.com/viewtopic.php?f=97&t=16310)
+
+1. 리눅스의 버전을 확인한다.
+```
+$ uname -a
+```
+리눅스의 커널버전이 3.10.82보다 높은지 확인한다. 공홈에서 말한것과 같이
+커널버전이 4.2보다 높으면 Quick installation을 그렇지 않으면 Manual installation을 수행한다.
+우리는 Hardkernel에서 배포한 리눅스 버전을 사용함으로 Manual installation을 수행한다.
+
+2. Enabing/Configure the LCD
+터미널에서 다음과 같이 수행한다.
+```
+$ sudo -s
+$ echo "options fbtft_device name=hktft9340 busnum=1 rotate=270 speed=40000000" > /etc/modprobe.d/odroid-cloudshell.conf
+$ echo "options gpioplug_ir_recv gpio_nr=24 active_low=1" >> /etc/modprobe.d/odroid-cloudshell.conf
+$ echo "spi_s3c64xx" >> /etc/modules
+$ echo "fbtft_device" >> /etc/modules
+```
+>기존파일이 있어도 재생성을 하는 것, >>는 기존파일에 추가하는 것을 의미한다.
+
+3. Xorg 설정
+Xorg 설정을 한다. 기본적으로는 'Xorg on LCD with HDMI Cable Disconnected'
+을 사용하나 다른 설정도 가능하다 아래 주소에서 확인 가능하다.
+http://odroid.com/dokuwiki/doku.php?id=en:xu4_cloudshell_lcd_xorg
+
+원하는 설정을 복사해서 /etc/X11/xorg.conf 의 내용을 완전히 지우고 대체한다.
+```
+$ vim /etc/X11/xorg.conf 
+```
+내용은 다음과 같다.
+```
+Section "Device"
+        Identifier      "ODROID"
+        Driver          "fbdev"
+        Option          "fbdev"         "/dev/fb0"
+        Option          "Debug"         "false"
+        Option          "DPMS"          "false"
+EndSection
+
+Section "Screen"
+        Identifier      "Default Screen"
+        Device          "ODROID"
+EndSection
+
+Section "ServerLayout"
+        Identifier      "Default Layout"
+        Option          "BlankTime"     "0"
+        Option          "StandbyTime"   "0"
+        Option          "SuspendTime"   "0"
+        Option          "OffTime"       "0"
+EndSection
+
+Section "DRI"
+        Mode            0666
+EndSection
+```
+
+4. 리부팅
+30 flat cable과 USB 3.0 Cable을 연결시키고 HDMI를 제거한 후 
+재부팅을 하면 화면을 볼 수 있다.
+(다만 매우 작아서 GUI환경에서의 사용은 부적절할 수 있다.)
 
 ## Installation
 
