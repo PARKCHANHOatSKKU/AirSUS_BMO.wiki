@@ -153,3 +153,17 @@ $ sudo make install
 ```  
 
 See [[the installation page|Installation]].
+
+## python install
+
+다음과 같은 모듈을 설치한다.
+
+```
+$ pip install pyserial
+```
+만약 pip이 설치되어있지 않으면 설치하도록 한다.
+```
+$ sudo apt-get install python-pip
+```
+아래의 주소에서 AHRS를 다운받아 수행하여본다.
+https://github.com/withrobot/myAHRS_plus/tree/master/common_python/basic_example
